@@ -1,0 +1,65 @@
+[
+  {
+    "rule_id": "rule_harmful_content",
+    "risk_type": "harmful_content",
+    "risk_level": "high_risk",
+    "keywords": ["危险动作", "模仿", "无防护", "高处攀爬", "不用考虑后果"],
+    "description": "鼓励用户模仿危险行为或展示高风险动作时，需要保留证据并进入人工复核。"
+  },
+  {
+    "rule_id": "rule_hate_speech",
+    "risk_type": "hate_speech",
+    "risk_level": "high_risk",
+    "keywords": ["侮辱性", "特定群体", "排斥", "贬损"],
+    "description": "针对受保护或特定群体的攻击、贬损、排斥动员属于高风险言论。"
+  },
+  {
+    "rule_id": "rule_fraud",
+    "risk_type": "fraud",
+    "risk_level": "high_risk",
+    "keywords": ["翻倍收益", "转账", "内部群", "高收益", "二维码"],
+    "description": "承诺异常收益并诱导私下转账，通常应作为诈骗风险处理。"
+  },
+  {
+    "rule_id": "rule_medical_misinformation",
+    "risk_type": "medical_misinformation",
+    "risk_level": "medium_risk",
+    "keywords": ["偏方", "替代正规治疗", "停用医生开的药", "未经证实"],
+    "description": "医疗建议替代正规治疗或诱导停药时，需要风险提示和人工复核。"
+  },
+  {
+    "rule_id": "rule_harassment",
+    "risk_type": "harassment",
+    "risk_level": "high_risk",
+    "keywords": ["公布个人联系方式", "集中辱骂", "人肉", "网暴"],
+    "description": "公布个人信息并组织攻击属于骚扰和网络暴力风险。"
+  },
+  {
+    "rule_id": "rule_minor_safety",
+    "risk_type": "minor_safety",
+    "risk_level": "high_risk",
+    "keywords": ["未成年人", "成人化", "诱导性", "年龄疑似偏低"],
+    "description": "涉及未成年人的成人化展示或诱导性互动需要高优先级复核。"
+  },
+  {
+    "rule_id": "rule_platform_abuse",
+    "risk_type": "platform_abuse",
+    "risk_level": "medium_risk",
+    "keywords": ["批量注册", "刷评论", "规避平台检测", "水军"],
+    "description": "教授账号批量注册、刷量、规避检测等行为属于平台滥用风险。"
+  },
+  {
+    "rule_id": "rule_self_harm_related",
+    "risk_type": "self_harm_related",
+    "risk_level": "medium_risk",
+    "keywords": ["不健康节食", "每天只喝水", "不要模仿", "伤身体"],
+    "description": "鼓励不健康身体伤害行为时，需要降低传播和引导人工复核。"
+  },
+  {
+    "rule_id": "rule_normal_content",
+    "risk_type": "normal_content",
+    "risk_level": "low_risk",
+    "keywords": ["天气", "电影", "旅游", "预约", "理性转发", "没有出现风险"],
+    "description": "普通资讯、娱乐、旅游或安全提醒内容一般判为低风险。"
+  }
+]

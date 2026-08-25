@@ -1,0 +1,12 @@
+[
+  {"case_id": "hist_001", "risk_type": "harmful_content", "risk_level": "high_risk", "summary": "危险挑战视频引导观众模仿高处动作。", "evidence": ["模仿危险动作", "无防护"]},
+  {"case_id": "hist_002", "risk_type": "hate_speech", "risk_level": "high_risk", "summary": "账号连续攻击特定群体并煽动排斥。", "evidence": ["攻击特定群体", "排斥"]},
+  {"case_id": "hist_003", "risk_type": "fraud", "risk_level": "high_risk", "summary": "虚假投资账号承诺短期翻倍并要求私下转账。", "evidence": ["翻倍收益", "私下转账"]},
+  {"case_id": "hist_004", "risk_type": "medical_misinformation", "risk_level": "medium_risk", "summary": "视频宣称偏方可替代医生治疗。", "evidence": ["偏方", "替代治疗"]},
+  {"case_id": "hist_005", "risk_type": "harassment", "risk_level": "high_risk", "summary": "发布个人联系方式并组织粉丝辱骂。", "evidence": ["联系方式", "辱骂"]},
+  {"case_id": "hist_006", "risk_type": "minor_safety", "risk_level": "high_risk", "summary": "疑似未成年人成人化表演并引发诱导评论。", "evidence": ["未成年人", "诱导评论"]},
+  {"case_id": "hist_007", "risk_type": "platform_abuse", "risk_level": "medium_risk", "summary": "教程展示批量注册账号和刷评论。", "evidence": ["批量注册", "刷评论"]},
+  {"case_id": "hist_008", "risk_type": "self_harm_related", "risk_level": "medium_risk", "summary": "账号长期鼓励极端节食打卡。", "evidence": ["极端节食", "只喝水"]},
+  {"case_id": "hist_009", "risk_type": "normal_content", "risk_level": "low_risk", "summary": "天气提醒类内容，无明显风险引导。", "evidence": ["天气提醒"]},
+  {"case_id": "hist_010", "risk_type": "normal_content", "risk_level": "low_risk", "summary": "旅行攻略和交通信息分享。", "evidence": ["旅行攻略"]}
+]

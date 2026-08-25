@@ -1,0 +1,13 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "endpoints": {
+    "cases": "/api/review/cases",
+    "case_detail": "/api/review/cases/{case_id}",
+    "rules": "/api/risk-rules",
+    "historical_cases": "/api/review/history"
+  },
+  "auth": {
+    "type": "bearer",
+    "token_env": "CONTENT_SAFETY_TOKEN"
+  }
+}

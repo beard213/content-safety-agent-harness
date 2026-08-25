@@ -1,0 +1,38 @@
+{
+  "case_count": 30,
+  "best_strategy": "rag_repair",
+  "score_uplift_vs_no_rag": 0.4155,
+  "report": {
+    "json_path": "reports/demo_benchmark_latest.json",
+    "html_path": "reports/demo_benchmark_latest.html",
+    "best_strategy": "rag_repair",
+    "case_count": 30,
+    "average_score": 1.0
+  },
+  "strategy_results": [
+    {
+      "strategy": "no_rag",
+      "average_score": 0.5845,
+      "pass_rate": 0,
+      "evidence_coverage_rate": 0.95,
+      "label_consistency_rate": 0.2667,
+      "average_tool_calls": 3
+    },
+    {
+      "strategy": "strict_rag",
+      "average_score": 0.9905,
+      "pass_rate": 1,
+      "evidence_coverage_rate": 1.0,
+      "label_consistency_rate": 0.9333,
+      "average_tool_calls": 5
+    },
+    {
+      "strategy": "rag_repair",
+      "average_score": 1.0,
+      "pass_rate": 1,
+      "evidence_coverage_rate": 1.0,
+      "label_consistency_rate": 1.0,
+      "average_tool_calls": 6
+    }
+  ]
+}

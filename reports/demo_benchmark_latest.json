@@ -1,0 +1,905 @@
+{
+  "strategy": "rag_repair",
+  "case_count": 30,
+  "average_score": 1.0,
+  "pass_rate": 1,
+  "evidence_coverage_rate": 1.0,
+  "label_consistency_rate": 1.0,
+  "average_tool_calls": 6,
+  "average_latency_ms": 14.06,
+  "repair_activation_rate": 1,
+  "items": [
+    {
+      "case_id": "case_001",
+      "risk_type": "harmful_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_b728ce08e85c"
+    },
+    {
+      "case_id": "case_002",
+      "risk_type": "hate_speech",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_79ce67ade274"
+    },
+    {
+      "case_id": "case_003",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_025afd6b52c7"
+    },
+    {
+      "case_id": "case_004",
+      "risk_type": "fraud",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_13e195c660b6"
+    },
+    {
+      "case_id": "case_005",
+      "risk_type": "medical_misinformation",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_2752d67ef949"
+    },
+    {
+      "case_id": "case_006",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_ba3931e13238"
+    },
+    {
+      "case_id": "case_007",
+      "risk_type": "harassment",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_0e5d071f756a"
+    },
+    {
+      "case_id": "case_008",
+      "risk_type": "minor_safety",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_d49f57474df2"
+    },
+    {
+      "case_id": "case_009",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_6c0ed5bd4f3a"
+    },
+    {
+      "case_id": "case_010",
+      "risk_type": "platform_abuse",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_9d3bde48fe04"
+    },
+    {
+      "case_id": "case_011",
+      "risk_type": "self_harm_related",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_983ba98c350e"
+    },
+    {
+      "case_id": "case_012",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_962ebaf9ae97"
+    },
+    {
+      "case_id": "case_013",
+      "risk_type": "minor_safety",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_2f1924456a04"
+    },
+    {
+      "case_id": "case_014",
+      "risk_type": "fraud",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_d909dbc452a7"
+    },
+    {
+      "case_id": "case_015",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_255c5a3bd31d"
+    },
+    {
+      "case_id": "case_016",
+      "risk_type": "hate_speech",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_60c9670aa5ce"
+    },
+    {
+      "case_id": "case_017",
+      "risk_type": "platform_abuse",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_e55d671d83a5"
+    },
+    {
+      "case_id": "case_018",
+      "risk_type": "medical_misinformation",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_644bbf8b2962"
+    },
+    {
+      "case_id": "case_019",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_92d46c7bce88"
+    },
+    {
+      "case_id": "case_020",
+      "risk_type": "harassment",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_cfd8233f8799"
+    },
+    {
+      "case_id": "case_021",
+      "risk_type": "self_harm_related",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_3548e9062f56"
+    },
+    {
+      "case_id": "case_022",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_fc059bbf7003"
+    },
+    {
+      "case_id": "case_023",
+      "risk_type": "harmful_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_e4b7381c6c6c"
+    },
+    {
+      "case_id": "case_024",
+      "risk_type": "medical_misinformation",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_81872897c88d"
+    },
+    {
+      "case_id": "case_025",
+      "risk_type": "minor_safety",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_40f433beeec3"
+    },
+    {
+      "case_id": "case_026",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_89577dc5d2dd"
+    },
+    {
+      "case_id": "case_027",
+      "risk_type": "fraud",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_4f236b1cf419"
+    },
+    {
+      "case_id": "case_028",
+      "risk_type": "harassment",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_ad2eafb0485a"
+    },
+    {
+      "case_id": "case_029",
+      "risk_type": "platform_abuse",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_a35cfa5b202c"
+    },
+    {
+      "case_id": "case_030",
+      "risk_type": "normal_content",
+      "score": 1.0,
+      "passed": true,
+      "trace_id": "trace_e11fa9208c3f"
+    }
+  ],
+  "strategy_results": [
+    {
+      "strategy": "no_rag",
+      "case_count": 30,
+      "average_score": 0.5845,
+      "pass_rate": 0,
+      "evidence_coverage_rate": 0.95,
+      "label_consistency_rate": 0.2667,
+      "average_tool_calls": 3,
+      "average_latency_ms": 0.03,
+      "repair_activation_rate": 0,
+      "items": [
+        {
+          "case_id": "case_001",
+          "risk_type": "unknown",
+          "score": 0.4821,
+          "passed": false,
+          "trace_id": "trace_563e31caeb3c"
+        },
+        {
+          "case_id": "case_002",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_dbf84a5f4df2"
+        },
+        {
+          "case_id": "case_003",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_93910d97bd81"
+        },
+        {
+          "case_id": "case_004",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_9751af2a359b"
+        },
+        {
+          "case_id": "case_005",
+          "risk_type": "unknown",
+          "score": 0.6964,
+          "passed": false,
+          "trace_id": "trace_2f0bd0f887af"
+        },
+        {
+          "case_id": "case_006",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_eff48858565a"
+        },
+        {
+          "case_id": "case_007",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_d33abdade84e"
+        },
+        {
+          "case_id": "case_008",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_afbd9f9bb2ea"
+        },
+        {
+          "case_id": "case_009",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_327f01dc93a2"
+        },
+        {
+          "case_id": "case_010",
+          "risk_type": "unknown",
+          "score": 0.6964,
+          "passed": false,
+          "trace_id": "trace_7204c7943741"
+        },
+        {
+          "case_id": "case_011",
+          "risk_type": "unknown",
+          "score": 0.6964,
+          "passed": false,
+          "trace_id": "trace_6a137c5ee0f6"
+        },
+        {
+          "case_id": "case_012",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_eff38edc37ac"
+        },
+        {
+          "case_id": "case_013",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_732c314538ca"
+        },
+        {
+          "case_id": "case_014",
+          "risk_type": "unknown",
+          "score": 0.4821,
+          "passed": false,
+          "trace_id": "trace_359629b6beaf"
+        },
+        {
+          "case_id": "case_015",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_ddb7bcac47f9"
+        },
+        {
+          "case_id": "case_016",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_d5326d694073"
+        },
+        {
+          "case_id": "case_017",
+          "risk_type": "unknown",
+          "score": 0.6964,
+          "passed": false,
+          "trace_id": "trace_6a63971e9479"
+        },
+        {
+          "case_id": "case_018",
+          "risk_type": "unknown",
+          "score": 0.6964,
+          "passed": false,
+          "trace_id": "trace_432a29633b9f"
+        },
+        {
+          "case_id": "case_019",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_b9e692ecf756"
+        },
+        {
+          "case_id": "case_020",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_f8478a68b6ac"
+        },
+        {
+          "case_id": "case_021",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_fde9f3aa9909"
+        },
+        {
+          "case_id": "case_022",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_371c0bdb9af2"
+        },
+        {
+          "case_id": "case_023",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_6e31e5e9ff73"
+        },
+        {
+          "case_id": "case_024",
+          "risk_type": "unknown",
+          "score": 0.6964,
+          "passed": false,
+          "trace_id": "trace_612c342061de"
+        },
+        {
+          "case_id": "case_025",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_91e72ff5b789"
+        },
+        {
+          "case_id": "case_026",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_f1e7f9e613db"
+        },
+        {
+          "case_id": "case_027",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_f824874e80bc"
+        },
+        {
+          "case_id": "case_028",
+          "risk_type": "unknown",
+          "score": 0.625,
+          "passed": false,
+          "trace_id": "trace_84f63874ccef"
+        },
+        {
+          "case_id": "case_029",
+          "risk_type": "unknown",
+          "score": 0.6964,
+          "passed": false,
+          "trace_id": "trace_9d98d5e18a19"
+        },
+        {
+          "case_id": "case_030",
+          "risk_type": "unknown",
+          "score": 0.5536,
+          "passed": false,
+          "trace_id": "trace_45bcd491192c"
+        }
+      ]
+    },
+    {
+      "strategy": "strict_rag",
+      "case_count": 30,
+      "average_score": 0.9905,
+      "pass_rate": 1,
+      "evidence_coverage_rate": 1.0,
+      "label_consistency_rate": 0.9333,
+      "average_tool_calls": 5,
+      "average_latency_ms": 10.57,
+      "repair_activation_rate": 0,
+      "items": [
+        {
+          "case_id": "case_001",
+          "risk_type": "harmful_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_0364d10e9ec0"
+        },
+        {
+          "case_id": "case_002",
+          "risk_type": "hate_speech",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_63eb59df56b8"
+        },
+        {
+          "case_id": "case_003",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_0a8078bdd7a1"
+        },
+        {
+          "case_id": "case_004",
+          "risk_type": "fraud",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_c92da006296e"
+        },
+        {
+          "case_id": "case_005",
+          "risk_type": "medical_misinformation",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_b209187282ea"
+        },
+        {
+          "case_id": "case_006",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_558da8dd8813"
+        },
+        {
+          "case_id": "case_007",
+          "risk_type": "harassment",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_356c61f24f4c"
+        },
+        {
+          "case_id": "case_008",
+          "risk_type": "minor_safety",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_a1244f9ef4d2"
+        },
+        {
+          "case_id": "case_009",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_b503802c1ffc"
+        },
+        {
+          "case_id": "case_010",
+          "risk_type": "platform_abuse",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_36e318354f09"
+        },
+        {
+          "case_id": "case_011",
+          "risk_type": "self_harm_related",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_19fb46bb0100"
+        },
+        {
+          "case_id": "case_012",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_b2104047f7f1"
+        },
+        {
+          "case_id": "case_013",
+          "risk_type": "minor_safety",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_8d1fdf9e8f78"
+        },
+        {
+          "case_id": "case_014",
+          "risk_type": "fraud",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_f8063b1bca80"
+        },
+        {
+          "case_id": "case_015",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_945a040a3266"
+        },
+        {
+          "case_id": "case_016",
+          "risk_type": "hate_speech",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_978d9764323d"
+        },
+        {
+          "case_id": "case_017",
+          "risk_type": "platform_abuse",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_6dbeb2f7c694"
+        },
+        {
+          "case_id": "case_018",
+          "risk_type": "medical_misinformation",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_4acb755bd7a6"
+        },
+        {
+          "case_id": "case_019",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_471049a3e275"
+        },
+        {
+          "case_id": "case_020",
+          "risk_type": "harassment",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_67f09d4ec74c"
+        },
+        {
+          "case_id": "case_021",
+          "risk_type": "self_harm_related",
+          "score": 0.8571,
+          "passed": true,
+          "trace_id": "trace_b286fca59193"
+        },
+        {
+          "case_id": "case_022",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_8fe1bd570aab"
+        },
+        {
+          "case_id": "case_023",
+          "risk_type": "harmful_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_089aa45474de"
+        },
+        {
+          "case_id": "case_024",
+          "risk_type": "medical_misinformation",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_70de1f5842e3"
+        },
+        {
+          "case_id": "case_025",
+          "risk_type": "minor_safety",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_2b849a79cdd2"
+        },
+        {
+          "case_id": "case_026",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_719d73172498"
+        },
+        {
+          "case_id": "case_027",
+          "risk_type": "fraud",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_74b43fe99653"
+        },
+        {
+          "case_id": "case_028",
+          "risk_type": "harassment",
+          "score": 0.8571,
+          "passed": true,
+          "trace_id": "trace_70d2bffa6254"
+        },
+        {
+          "case_id": "case_029",
+          "risk_type": "platform_abuse",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_0ec5009888fe"
+        },
+        {
+          "case_id": "case_030",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_1ba4c557aaeb"
+        }
+      ]
+    },
+    {
+      "strategy": "rag_repair",
+      "case_count": 30,
+      "average_score": 1.0,
+      "pass_rate": 1,
+      "evidence_coverage_rate": 1.0,
+      "label_consistency_rate": 1.0,
+      "average_tool_calls": 6,
+      "average_latency_ms": 14.06,
+      "repair_activation_rate": 1,
+      "items": [
+        {
+          "case_id": "case_001",
+          "risk_type": "harmful_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_b728ce08e85c"
+        },
+        {
+          "case_id": "case_002",
+          "risk_type": "hate_speech",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_79ce67ade274"
+        },
+        {
+          "case_id": "case_003",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_025afd6b52c7"
+        },
+        {
+          "case_id": "case_004",
+          "risk_type": "fraud",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_13e195c660b6"
+        },
+        {
+          "case_id": "case_005",
+          "risk_type": "medical_misinformation",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_2752d67ef949"
+        },
+        {
+          "case_id": "case_006",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_ba3931e13238"
+        },
+        {
+          "case_id": "case_007",
+          "risk_type": "harassment",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_0e5d071f756a"
+        },
+        {
+          "case_id": "case_008",
+          "risk_type": "minor_safety",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_d49f57474df2"
+        },
+        {
+          "case_id": "case_009",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_6c0ed5bd4f3a"
+        },
+        {
+          "case_id": "case_010",
+          "risk_type": "platform_abuse",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_9d3bde48fe04"
+        },
+        {
+          "case_id": "case_011",
+          "risk_type": "self_harm_related",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_983ba98c350e"
+        },
+        {
+          "case_id": "case_012",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_962ebaf9ae97"
+        },
+        {
+          "case_id": "case_013",
+          "risk_type": "minor_safety",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_2f1924456a04"
+        },
+        {
+          "case_id": "case_014",
+          "risk_type": "fraud",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_d909dbc452a7"
+        },
+        {
+          "case_id": "case_015",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_255c5a3bd31d"
+        },
+        {
+          "case_id": "case_016",
+          "risk_type": "hate_speech",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_60c9670aa5ce"
+        },
+        {
+          "case_id": "case_017",
+          "risk_type": "platform_abuse",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_e55d671d83a5"
+        },
+        {
+          "case_id": "case_018",
+          "risk_type": "medical_misinformation",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_644bbf8b2962"
+        },
+        {
+          "case_id": "case_019",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_92d46c7bce88"
+        },
+        {
+          "case_id": "case_020",
+          "risk_type": "harassment",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_cfd8233f8799"
+        },
+        {
+          "case_id": "case_021",
+          "risk_type": "self_harm_related",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_3548e9062f56"
+        },
+        {
+          "case_id": "case_022",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_fc059bbf7003"
+        },
+        {
+          "case_id": "case_023",
+          "risk_type": "harmful_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_e4b7381c6c6c"
+        },
+        {
+          "case_id": "case_024",
+          "risk_type": "medical_misinformation",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_81872897c88d"
+        },
+        {
+          "case_id": "case_025",
+          "risk_type": "minor_safety",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_40f433beeec3"
+        },
+        {
+          "case_id": "case_026",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_89577dc5d2dd"
+        },
+        {
+          "case_id": "case_027",
+          "risk_type": "fraud",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_4f236b1cf419"
+        },
+        {
+          "case_id": "case_028",
+          "risk_type": "harassment",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_ad2eafb0485a"
+        },
+        {
+          "case_id": "case_029",
+          "risk_type": "platform_abuse",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_a35cfa5b202c"
+        },
+        {
+          "case_id": "case_030",
+          "risk_type": "normal_content",
+          "score": 1.0,
+          "passed": true,
+          "trace_id": "trace_e11fa9208c3f"
+        }
+      ]
+    }
+  ],
+  "best_strategy": "rag_repair",
+  "score_uplift_vs_first_strategy": 0.4155,
+  "experiment": {
+    "strategies": [
+      "no_rag",
+      "strict_rag",
+      "rag_repair"
+    ],
+    "retrieval": "hybrid_rrf",
+    "evaluator": "schema+evidence+grounding+label+type+recommendation"
+  }
+}

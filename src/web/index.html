@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content Safety AgentEval Harness</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DeepSeek Harness Style AgentEval</p>
+        <h1>内容安全 Agent 研判与评测系统</h1>
+      </div>
+      <button id="benchmarkBtn">Run Benchmark</button>
+    </header>
+
+    <section class="grid">
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Demo Cases</h2>
+          <span id="caseCount">0</span>
+        </div>
+        <div id="caseList" class="case-list"></div>
+      </aside>
+
+      <section class="panel detail">
+        <div class="panel-head">
+          <h2>Agent Run</h2>
+          <button id="runBtn" disabled>Run Agent</button>
+        </div>
+        <pre id="caseDetail" class="code">Select a case to inspect.</pre>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Evaluation</h2>
+          <span id="scoreBadge" class="badge">-</span>
+        </div>
+        <div id="evaluation" class="empty">No run yet.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Trace / Replay</h2>
+          <button id="reloadTracesBtn">Reload</button>
+        </div>
+        <div id="traceList" class="trace-list"></div>
+      </section>
+    </section>
+
+    <section class="panel benchmark">
+      <div class="panel-head">
+        <h2>Benchmark Metrics</h2>
+        <span>case set quality and workflow stability</span>
+      </div>
+      <div id="benchmarkCards" class="metric-grid"></div>
+      <div id="reportLink" class="report-link empty">Benchmark report not generated.</div>
+      <pre id="benchmarkResult" class="code">Benchmark not run.</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
