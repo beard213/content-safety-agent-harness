@@ -12,6 +12,7 @@ This project is not a generic chatbot RAG demo. It focuses on a practical Agent 
 - **Benchmark harness**: compares `no_rag`, `strict_rag`, and `rag_repair` strategies.
 - **Trace replay**: saves tool-call steps, retrieval scores, report, evaluation result, and latency.
 - **Collection ingest API**: accepts external collector payloads and normalizes them into Agent cases.
+- **Collector-grade ingest reliability**: supports all five collector platforms, validates strategies, exposes `/health`, and reuses completed traces for idempotent retries.
 - **Zero mandatory third-party runtime dependencies**: runs with the Python standard library.
 
 ## Architecture
@@ -63,6 +64,7 @@ http://127.0.0.1:8088
 
 ```text
 GET  /api/cases
+GET  /health
 GET  /api/cases/{case_id}
 POST /api/run/{case_id}
 POST /api/agent/ingest
@@ -128,6 +130,9 @@ See:
 
 - `docs/adapter-integration.md`
 - `docs/collection-ingest-api.md`
+
+The collector integration uses a stable source ID and idempotency key, so a network retry returns
+the prior Agent result instead of creating duplicate traces or rerunning the repair loop.
 
 ## Resume Name
 

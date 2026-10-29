@@ -219,6 +219,13 @@ def _run_agent_case(case: dict, adapter, trace_store: TraceStore | None, config:
         "evaluation": evaluation,
         "latency_ms": latency_ms,
     }
+    if case.get("ingest_key"):
+        trace["ingest"] = {
+            "key": case["ingest_key"],
+            "source_profile": case.get("source_profile"),
+            "source_id": case.get("source_id"),
+            "collector_job_id": case.get("collector_job_id"),
+        }
     if trace_store:
         trace_store.save_trace(trace)
     return {"case": case, "report": report, "evaluation": evaluation, "trace": trace}

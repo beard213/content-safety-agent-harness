@@ -61,6 +61,37 @@ class IngestNormalizerTest(unittest.TestCase):
         self.assertEqual(case["comments"], ["这属于人肉"])
         self.assertEqual(case["keyframe_descriptions"], ["联系方式截图"])
 
+    def test_normalizes_facebook_and_instagram_profiles(self):
+        facebook = normalize_collection_payload(
+            {
+                "data_source": "facebook",
+                "sourceVideoId": "fb_001",
+                "description": "公开视频描述",
+                "content_url": "https://facebook.example/video/fb_001",
+            }
+        )
+        instagram = normalize_collection_payload(
+            {
+                "data_source": "instagram",
+                "sourceVideoId": "ig_001",
+                "video_title": "Reel 标题",
+            }
+        )
+
+        self.assertEqual(facebook["source_profile"], "facebook")
+        self.assertEqual(facebook["case_id"], "facebook_fb_001")
+        self.assertEqual(instagram["source_profile"], "instagram")
+        self.assertEqual(instagram["case_id"], "instagram_ig_001")
+
+    def test_missing_platform_id_uses_stable_fingerprint(self):
+        payload = {"data_source": "youtube", "video_title": "稳定回退标识", "description": "同一条重试内容"}
+        first = normalize_collection_payload(payload)
+        second = normalize_collection_payload(payload)
+
+        self.assertTrue(first["source_id"].startswith("derived_"))
+        self.assertEqual(first["source_id"], second["source_id"])
+        self.assertEqual(first["ingest_key"], second["ingest_key"])
+
 
 if __name__ == "__main__":
     unittest.main()

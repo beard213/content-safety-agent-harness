@@ -18,6 +18,7 @@ from src.trace_store import TraceStore
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "src" / "web"
 REPORTS_DIR = ROOT / "reports"
+SUPPORTED_STRATEGIES = {"no_rag", "strict_rag", "rag_repair"}
 
 
 def _json_bytes(payload: object) -> bytes:
@@ -50,6 +51,24 @@ def create_handler(adapter: MockPlatformAdapter, trace_store: TraceStore):
 
         def _send_error_json(self, message: str, status: int = 400) -> None:
             self._send_json({"error": message}, status=status)
+
+        def _strategy_from_payload(self, payload: dict) -> str:
+            strategy = str(payload.get("strategy", "rag_repair")).strip().lower()
+            if strategy not in SUPPORTED_STRATEGIES:
+                raise ValueError(f"unsupported strategy: {strategy}")
+            return strategy
+
+        def _ingest_response(self, case: dict, trace: dict, *, idempotent: bool) -> dict:
+            return {
+                "status": "SUCCESS",
+                "idempotent": idempotent,
+                "case_id": case["case_id"],
+                "trace_id": trace["trace_id"],
+                "case": case,
+                "report": trace["report"],
+                "evaluation": trace["evaluation"],
+                "trace": trace,
+            }
 
         def _send_report_file(self, filename: str) -> None:
             report_path = (REPORTS_DIR / filename).resolve()
@@ -91,6 +110,16 @@ def create_handler(adapter: MockPlatformAdapter, trace_store: TraceStore):
                     ]
                     self._send_json(cases)
                     return
+                if path == "/health":
+                    self._send_json(
+                        {
+                            "ok": True,
+                            "service": "content-safety-agenteval-harness",
+                            "strategies": sorted(SUPPORTED_STRATEGIES),
+                            "trace_dir": str(trace_store.trace_dir),
+                        }
+                    )
+                    return
                 if path.startswith("/api/cases/"):
                     case_id = unquote(path.rsplit("/", 1)[-1])
                     self._send_json(adapter.get_case(case_id))
@@ -122,22 +151,29 @@ def create_handler(adapter: MockPlatformAdapter, trace_store: TraceStore):
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
             path = parsed.path
-            length = int(self.headers.get("Content-Length", "0") or "0")
-            payload: dict = {}
-            if length:
-                raw_body = self.rfile.read(length)
-                if raw_body.strip():
-                    payload = json.loads(raw_body)
             try:
+                length = int(self.headers.get("Content-Length", "0") or "0")
+                payload: dict = {}
+                if length:
+                    raw_body = self.rfile.read(length)
+                    if raw_body.strip():
+                        payload = json.loads(raw_body)
+                if not isinstance(payload, dict):
+                    raise ValueError("request body must be a JSON object")
                 if path.startswith("/api/run/"):
                     case_id = unquote(path.rsplit("/", 1)[-1])
-                    strategy = str(payload.get("strategy", "rag_repair"))
+                    strategy = self._strategy_from_payload(payload)
                     self._send_json(run_agent(case_id, adapter, trace_store, config=AgentConfig(strategy=strategy, repair_enabled=strategy == "rag_repair")))
                     return
                 if path == "/api/agent/ingest":
                     step_started = time.perf_counter()
-                    strategy = str(payload.get("strategy", "rag_repair"))
+                    strategy = self._strategy_from_payload(payload)
                     case = normalize_collection_payload(payload)
+                    case["ingest_key"] = f"{case['ingest_key']}:{strategy}"
+                    existing = trace_store.find_by_ingest_key(case["ingest_key"])
+                    if existing:
+                        self._send_json(self._ingest_response(case, existing, idempotent=True))
+                        return
                     pre_steps = [
                         {
                             "tool": "ingest_collection_payload",
@@ -147,15 +183,14 @@ def create_handler(adapter: MockPlatformAdapter, trace_store: TraceStore):
                             "source_id": case["source_id"],
                         }
                     ]
-                    self._send_json(
-                        run_agent_on_case(
-                            case,
-                            adapter,
-                            trace_store,
-                            config=AgentConfig(strategy=strategy, repair_enabled=strategy == "rag_repair"),
-                            pre_steps=pre_steps,
-                        )
+                    result = run_agent_on_case(
+                        case,
+                        adapter,
+                        trace_store,
+                        config=AgentConfig(strategy=strategy, repair_enabled=strategy == "rag_repair"),
+                        pre_steps=pre_steps,
                     )
+                    self._send_json(self._ingest_response(case, result["trace"], idempotent=False))
                     return
                 if path.startswith("/api/replay/"):
                     trace_id = unquote(path.rsplit("/", 1)[-1])
@@ -173,14 +208,23 @@ def create_handler(adapter: MockPlatformAdapter, trace_store: TraceStore):
             except KeyError as exc:
                 self._send_error_json(str(exc), status=404)
                 return
+            except (ValueError, json.JSONDecodeError) as exc:
+                self._send_error_json(str(exc), status=400)
+                return
             self._send_error_json(f"unknown endpoint: {path}", status=404)
 
     return AgentEvalHandler
 
 
-def create_server(host: str = "127.0.0.1", port: int = 8088) -> ThreadingHTTPServer:
-    adapter = MockPlatformAdapter(ROOT / "data")
-    trace_store = TraceStore(ROOT / "traces")
+def create_server(
+    host: str = "127.0.0.1",
+    port: int = 8088,
+    *,
+    data_dir: str | Path | None = None,
+    trace_dir: str | Path | None = None,
+) -> ThreadingHTTPServer:
+    adapter = MockPlatformAdapter(data_dir or ROOT / "data")
+    trace_store = TraceStore(trace_dir or ROOT / "traces")
     return ThreadingHTTPServer((host, port), create_handler(adapter, trace_store))
 
 

@@ -1,7 +1,10 @@
 import json
+import tempfile
 import threading
 import time
+import urllib.error
 import unittest
+from pathlib import Path
 import urllib.request
 
 from src.server import create_server
@@ -61,7 +64,8 @@ class ServerTest(unittest.TestCase):
             server.server_close()
 
     def test_agent_ingest_accepts_collection_payload(self):
-        server = create_server(host="127.0.0.1", port=0)
+        temporary = tempfile.TemporaryDirectory()
+        server = create_server(host="127.0.0.1", port=0, trace_dir=Path(temporary.name))
         port = server.server_address[1]
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -90,6 +94,46 @@ class ServerTest(unittest.TestCase):
             self.assertEqual(result["report"]["risk_type"], "fraud")
             self.assertEqual(result["trace"]["steps"][0]["tool"], "ingest_collection_payload")
             self.assertTrue(result["trace"]["trace_id"])
+            self.assertEqual(result["status"], "SUCCESS")
+            self.assertFalse(result["idempotent"])
+            self.assertEqual(result["trace_id"], result["trace"]["trace_id"])
+
+            retry = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/agent/ingest",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(retry) as response:
+                repeated = json.loads(response.read().decode("utf-8"))
+            self.assertTrue(repeated["idempotent"])
+            self.assertEqual(repeated["trace_id"], result["trace_id"])
+        finally:
+            server.shutdown()
+            server.server_close()
+            temporary.cleanup()
+
+    def test_health_and_invalid_ingest_request(self):
+        server = create_server(host="127.0.0.1", port=0)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        time.sleep(0.05)
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/health") as response:
+                health = json.loads(response.read().decode("utf-8"))
+            self.assertTrue(health["ok"])
+            self.assertIn("rag_repair", health["strategies"])
+
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/agent/ingest",
+                data=b'{"strategy":"unknown"}',
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with self.assertRaises(urllib.error.HTTPError) as context:
+                urllib.request.urlopen(request)
+            self.assertEqual(context.exception.code, 400)
         finally:
             server.shutdown()
             server.server_close()

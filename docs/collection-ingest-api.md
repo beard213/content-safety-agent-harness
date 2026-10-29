@@ -31,18 +31,31 @@ Content-Type: application/json
 }
 ```
 
+## Production Contract
+
+The collector can retry this endpoint safely. The service derives an idempotency key from
+`data_source + source video ID + strategy` unless the collector sends `idempotency_key`.
+When the same key is delivered again, the existing completed Trace and report are returned
+without running RAG and repair a second time. This makes temporary network failures safe to
+retry without producing duplicate review traces.
+
+Send the source platform video ID whenever it is available. If it is absent, the service
+creates a deterministic content fingerprint as a temporary fallback; it does not generate a
+random ID on every retry.
+
 ## Supported Field Aliases
 
 | Canonical Field | Accepted Input Fields |
 | --- | --- |
 | source | `data_source`, `source`, `platform`, `site` |
-| source id | `case_id`, `content_id`, `contentId`, `video_id`, `videoId`, `aweme_id`, `tweet_id`, `id` |
+| source id | `case_id`, `content_id`, `contentId`, `video_id`, `videoId`, `source_video_id`, `sourceVideoId`, `aweme_id`, `tweet_id`, `id` |
 | title | `title`, `video_title`, `contentTitle`, `desc` |
 | subtitle/text | `subtitle`, `asr_text`, `asrText`, `speech_text`, `speechText`, `ocr_text`, `ocrText`, `full_text`, `text`, `description` |
 | comments | `comments`, `comment_list`, `commentList`, `replies` |
 | keyframes | `keyframes`, `keyframe_descriptions`, `frames`, `media` |
 | media URL | `media_url`, `mediaUrl`, `minio_url`, `minioUrl`, `video_url`, `playUrl`, `url` |
 | label/risk | `human_label`, `label`, `riskLevel`, `risk_type`, `riskType`, `category` |
+| idempotency | `idempotency_key`, `idempotencyKey` |
 
 ## Source-Aware Processing
 
@@ -51,6 +64,8 @@ The normalizer detects common data sources:
 - `youtube`, `yt`, `video` -> `youtube`
 - `tiktok`, `douyin`, `aweme` -> `tiktok`
 - `x`, `twitter`, `tweet` -> `x`
+- `facebook`, `fb` -> `facebook`
+- `instagram`, `ig`, `insta` -> `instagram`
 
 Unknown sources are accepted as `generic`.
 
@@ -60,6 +75,10 @@ The endpoint returns the same Agent result shape as normal case runs:
 
 ```json
 {
+  "status": "SUCCESS",
+  "idempotent": false,
+  "case_id": "youtube_yt_live_001",
+  "trace_id": "trace_...",
   "case": {},
   "report": {},
   "evaluation": {},
@@ -68,6 +87,15 @@ The endpoint returns the same Agent result shape as normal case runs:
 ```
 
 The first trace step is `ingest_collection_payload`, followed by RAG retrieval, report generation, evaluation, and repair.
+
+## Health Check
+
+```text
+GET /health
+```
+
+The response reports service availability, supported strategies and the Trace directory. The
+collector uses this lightweight endpoint before treating Agent delivery failures as retryable.
 
 ## Interview Explanation
 
