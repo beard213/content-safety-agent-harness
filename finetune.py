@@ -40,12 +40,21 @@ def run(path):
             best, chosen = score, epoch+1
             state = {k:v.clone() for k,v in model.state_dict().items()}
     model.load_state_dict(state)
+    with torch.no_grad():
+        dev_scores = model(**dev).logits.softmax(1)[:,1].tolist()
+    def cost(cut):
+        errors = sum((3 if y else 1) for p,y in zip(dev_scores,dev_y.tolist())
+                     if (p>=cut)!=bool(y))
+        return errors,abs(cut-.5)
+    threshold = min([i/20 for i in range(1,20)],key=cost)
     test, test_y = batch('test')
     with torch.no_grad():
         prob = model(**test).logits.softmax(1)[:,1].tolist()
     results = [dict(y=y,p=p) for y,p in zip(test_y.tolist(),prob)]
     print(json.dumps(dict(seed=42, best_epoch=chosen, dev_loss=losses,
                           threshold=0.5, test=metrics(results,lambda r:r['p']>=.5),
+                          dev_threshold=threshold, dev_probabilities=dev_scores,
+                          adjusted_test=metrics(results,lambda r:r['p']>=threshold),
                           probabilities=prob),indent=2))
 
 if __name__=='__main__':

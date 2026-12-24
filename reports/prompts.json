@@ -1,0 +1,338 @@
+{
+  "zero": {
+    "n": 15,
+    "calls": 15,
+    "first_valid": 0,
+    "valid": 0,
+    "correct": 0,
+    "results": [
+      {
+        "id": "博物馆0",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "博物馆1",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "博物馆2",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "外卖0",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "外卖1",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "外卖2",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "考试0",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "考试1",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "考试2",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "软件0",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "软件1",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "软件2",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "列车0",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "列车1",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      },
+      {
+        "id": "列车2",
+        "answer": null,
+        "error": "title_quote 缺失或未逐字引用"
+      }
+    ]
+  },
+  "few": {
+    "n": 15,
+    "calls": 15,
+    "first_valid": 0,
+    "valid": 0,
+    "correct": 0,
+    "results": [
+      {
+        "id": "博物馆0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "博物馆1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "博物馆2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "软件0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "软件1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "软件2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      }
+    ]
+  },
+  "rag": {
+    "n": 15,
+    "calls": 15,
+    "first_valid": 0,
+    "valid": 0,
+    "correct": 0,
+    "results": [
+      {
+        "id": "博物馆0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "博物馆1",
+        "answer": null,
+        "error": "非 JSON"
+      },
+      {
+        "id": "博物馆2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖0",
+        "answer": null,
+        "error": "非 JSON"
+      },
+      {
+        "id": "外卖1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖2",
+        "answer": null,
+        "error": "非 JSON"
+      },
+      {
+        "id": "考试0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试2",
+        "answer": null,
+        "error": "非 JSON"
+      },
+      {
+        "id": "软件0",
+        "answer": null,
+        "error": "非 JSON"
+      },
+      {
+        "id": "软件1",
+        "answer": null,
+        "error": "非 JSON"
+      },
+      {
+        "id": "软件2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      }
+    ]
+  },
+  "repair": {
+    "n": 15,
+    "calls": 30,
+    "first_valid": 0,
+    "valid": 0,
+    "correct": 0,
+    "results": [
+      {
+        "id": "博物馆0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "博物馆1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "博物馆2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "外卖2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "考试2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "软件0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "软件1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "软件2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车0",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车1",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      },
+      {
+        "id": "列车2",
+        "answer": null,
+        "error": "verdict 缺失或无效"
+      }
+    ]
+  }
+}

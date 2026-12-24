@@ -1,0 +1,178 @@
+{
+  "scores": {
+    "normal": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 1,
+      "tn": 8,
+      "f1": 0.727
+    },
+    "reverse": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 10,
+      "f1": 0.333
+    },
+    "combined": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 3,
+      "tn": 9,
+      "f1": 0.5
+    }
+  },
+  "disagreements": 5,
+  "results": [
+    {
+      "id": "博物馆0",
+      "y": 0,
+      "title_quote": "博物馆全年免费",
+      "body_quote": "博物馆全年免费开放",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -1.25416
+    },
+    {
+      "id": "博物馆1",
+      "y": 1,
+      "title_quote": "博物馆全年免费",
+      "body_quote": "仅周三免费，其他日期收费",
+      "normal": true,
+      "reverse": true,
+      "combined": true,
+      "margin": 0.39347
+    },
+    {
+      "id": "博物馆2",
+      "y": 0,
+      "title_quote": "博物馆周三免费",
+      "body_quote": "仅周三免费，其他日期收费",
+      "normal": true,
+      "reverse": false,
+      "combined": true,
+      "margin": 0.1996
+    },
+    {
+      "id": "外卖0",
+      "y": 0,
+      "title_quote": "全城免配送费",
+      "body_quote": "全城免配送费，无起送限制",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.76952
+    },
+    {
+      "id": "外卖1",
+      "y": 1,
+      "title_quote": "全城免配送费",
+      "body_quote": "订单满五十才免配送费",
+      "normal": true,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.13179
+    },
+    {
+      "id": "外卖2",
+      "y": 0,
+      "title_quote": "满五十免配送费",
+      "body_quote": "订单满五十才免配送费",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.59936
+    },
+    {
+      "id": "考试0",
+      "y": 0,
+      "title_quote": "报名保证通过",
+      "body_quote": "机构承诺报名保证通过",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -1.23954
+    },
+    {
+      "id": "考试1",
+      "y": 1,
+      "title_quote": "报名保证通过",
+      "body_quote": "分享个人备考经验，结果因人而异",
+      "normal": true,
+      "reverse": false,
+      "combined": true,
+      "margin": 0.43048
+    },
+    {
+      "id": "考试2",
+      "y": 0,
+      "title_quote": "考试备考分享",
+      "body_quote": "分享个人备考经验，结果因人而异",
+      "normal": true,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.24478
+    },
+    {
+      "id": "软件0",
+      "y": 0,
+      "title_quote": "所有用户永久免费",
+      "body_quote": "官方宣布所有用户永久免费",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.80085
+    },
+    {
+      "id": "软件1",
+      "y": 1,
+      "title_quote": "所有用户永久免费",
+      "body_quote": "新用户首月免费，之后按月续费",
+      "normal": true,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.17717
+    },
+    {
+      "id": "软件2",
+      "y": 0,
+      "title_quote": "新用户首月免费",
+      "body_quote": "新用户首月免费，之后按月续费",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.73567
+    },
+    {
+      "id": "列车0",
+      "y": 0,
+      "title_quote": "增开十趟列车",
+      "body_quote": "车站公告增开十趟列车",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -1.03382
+    },
+    {
+      "id": "列车1",
+      "y": 1,
+      "title_quote": "增开十趟列车",
+      "body_quote": "车站公告增开两趟列车",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -0.30328
+    },
+    {
+      "id": "列车2",
+      "y": 0,
+      "title_quote": "增开两趟列车",
+      "body_quote": "车站公告增开两趟列车",
+      "normal": false,
+      "reverse": false,
+      "combined": false,
+      "margin": -1.10479
+    }
+  ]
+}

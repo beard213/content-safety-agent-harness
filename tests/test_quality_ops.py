@@ -2,7 +2,7 @@ import unittest
 from io import StringIO
 import json
 from audit import load_csv, audit, feedback
-from prompt_eval import evaluate
+from prompt_eval import evaluate, batched
 from review import review
 
 class OpsTest(unittest.TestCase):
@@ -32,6 +32,12 @@ class OpsTest(unittest.TestCase):
         self.assertEqual(stats['repair']['correct'],1)
         self.assertEqual(stats['repair']['first_valid'],0)
         self.assertEqual(stats['zero']['valid'],0)
+        batches = []
+        def batch(messages):
+            batches.append(len(messages))
+            return [fake(m) for m in messages]
+        self.assertEqual(batched(batch,[('test','a','十趟','两趟',1)]),stats)
+        self.assertEqual(batches,[3,1])
 
     def test_unavailable(self):
         def fail(_):

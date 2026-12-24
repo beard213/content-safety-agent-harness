@@ -43,6 +43,9 @@ python -m unittest discover -s tests
 ```bash
 python finetune.py models/bert
 python prompt_eval.py models/qwen
+python choice_eval.py models/qwen
 ```
 
 Prompt 对比使用相同输出格式。zero 是去掉示例后的结构化模板，和网页上的简短 V1 不同。RAG 与 repair 复用首轮响应，calls 表示各策略单独使用时的逻辑调用量。只有 JSON 结构、原文引用和标签都正确才计为正确，待核与无效响应不计正确。引用通过并不能保证理由恰当。脚本不保存或发布模型权重。
+
+追加诊断用相同 15 条样本。finetune.py 另按验证集 3 倍漏报成本选阈值，保留原始 0.5 结果。choice_eval.py 使用相同的 Qwen 权重，交换选项后分别计算「不支持」减去「支持」的 logit 分差，再取两次平均，正数判为不支持。全文引用由程序提供，只能用作回看材料，不能视作模型提取的证据。输出校验与二选一诊断衡量不同能力，不能将两者差值描述成准确率提升。
