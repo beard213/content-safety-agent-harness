@@ -1,13 +1,13 @@
 {
   "case_count": 30,
   "best_strategy": "rag_repair",
-  "score_uplift_vs_no_rag": 0.4155,
+  "score_uplift_vs_no_rag": 0.3631,
   "report": {
-    "json_path": "reports/demo_benchmark_latest.json",
-    "html_path": "reports/demo_benchmark_latest.html",
+    "json_path": "reports\\demo_benchmark_latest.json",
+    "html_path": "reports\\demo_benchmark_latest.html",
     "best_strategy": "rag_repair",
     "case_count": 30,
-    "average_score": 1.0
+    "average_score": 0.9476
   },
   "strategy_results": [
     {
@@ -20,18 +20,18 @@
     },
     {
       "strategy": "strict_rag",
-      "average_score": 0.9905,
-      "pass_rate": 1,
-      "evidence_coverage_rate": 1.0,
-      "label_consistency_rate": 0.9333,
+      "average_score": 0.9262,
+      "pass_rate": 0.7333,
+      "evidence_coverage_rate": 0.85,
+      "label_consistency_rate": 0.8333,
       "average_tool_calls": 5
     },
     {
       "strategy": "rag_repair",
-      "average_score": 1.0,
-      "pass_rate": 1,
+      "average_score": 0.9476,
+      "pass_rate": 0.8667,
       "evidence_coverage_rate": 1.0,
-      "label_consistency_rate": 1.0,
+      "label_consistency_rate": 0.8333,
       "average_tool_calls": 6
     }
   ]

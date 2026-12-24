@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>标题质量实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1200px;background:#f2f5f5;color:#132d35;font:15px/1.6 system-ui;padding:3vw}header,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}small,label{color:#526873}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:clamp(24px,3vw,38px)}h2{font-size:20px}b{color:#007563}section,article{background:white;padding:20px;border:1px solid #dbe4e5;border-radius:14px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}button,select{background:#eaf1f2;color:inherit;border:0;border-radius:7px;padding:9px;font:inherit;cursor:pointer}button:hover,.on{background:#0b625a;color:white}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px;border-bottom:1px solid #edf1f2}tr[data-i]{cursor:pointer}tr[data-i]:hover,.active{background:#dbf4ee}input{accent-color:#037064;vertical-align:middle}textarea,pre{width:100%;background:#f4f7f7;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;font:14px/1.6 system-ui;border:0}em{font-style:normal;color:#b14919}#summary{background:#123840;color:white}#summary b{color:#82ead2;font-size:24px}#summary small{color:#cadddf}@media(max-width:850px){.grid{display:block}section,article{padding:12px}body{font-size:14px}}
+</style>
+<header><div><b>QUALITY LAB　/　内容运营实验 01</b><h1>标题的承诺，正文支持吗？</h1></div><button onclick="resetLab()">恢复实验设置</button></header>
+<p>48 条中文合成样本 · 按主题拆分 24 训练 / 9 验证 / 15 测试 · 离线演示，仅生成复核建议</p>
+<section class="flex" id="summary"></section>
+<section><div class="flex"><label>模型阈值 <input type="range" min="5" max="95" step="5" id="cut"> <b id="cv"></b></label>
+<label>人工名额 <input type="range" min="0" max="15" id="budget"> <b id="bv"></b></label>
+<label><input id="guard" type="checkbox"> 数量冲突优先复核（事后策略）</label></div><p id="ops"></p>
+<small>候选按数量冲突优先、再按模型分降序排列。超额进入待处理队列。下方覆盖数用离线标签回看，未假设人工一定判对。</small></section>
+<div class="grid"><article><h2>测试集 · 点击样本查看决策</h2><table><thead><tr><th>标题</th><th>分数</th><th>标注</th><th>去向</th></tr></thead><tbody id="cases"></tbody></table></article>
+<article><div class="flex"><b id="key"></b><select id="review"><option>未复核</option><option>支持</option><option>不支持</option><option>待核</option></select></div><h2 id="title"></h2><p id="body"></p><h3>01　检索策略</h3><div id="rules"></div><h3>02　判断与分流</h3><p id="reason"></p>
+<div class="flex"><h3>03　复核提示词</h3><select id="version"><option>V1 简短</option><option selected>V2 证据约束</option></select></div>
+<pre id="prompt"></pre><small>未联网调用大模型。可粘贴模型返回的 JSON，检查字段与原文引用。校验失败时保留人工复核。</small>
+<textarea id="answer" rows="3" placeholder="在此粘贴 JSON"></textarea><button onclick="validate()">检查证据</button> <span id="valid"></span>
+</article></div>
+<div class="flex"><small id="count"></small><button class="on" onclick="save()">导出人工反馈 JSON</button></div>
+<section><b>压力测试　/　另外 18 条合成样本</b><h2>换一批表达，旧策略还能用吗？</h2>
+<p>原价 50 元，现价 30 元。标题只写 30 元，简单比较两个数字集合就会误报。候选策略先统一中文和阿拉伯数字，再检查标题金额是否出现在正文同单位金额中。</p>
+<table><thead><tr><th>固定策略</th><th>命中问题</th><th>误报</th><th>漏报</th></tr></thead><tbody id="stress"></tbody></table>
+<small>此表不受上方滑块影响。候选策略还包含范围与状态冲突规则，已根据这批错例修改。最后一行只代表回归通过，仍需在新数据上盲测。</small></section>
+<script>
+const stress=__CHALLENGE__
+document.getElementById('stress').innerHTML=Object.values(stress).map((m,i)=>'<tr><td>'+['原模型','原模型 + 数量规则','候选策略（事后修补）'][i]+'</td><td>'+m.tp+' / 8</td><td>'+m.fp+'</td><td>'+m.fn+'</td></tr>').join('')
+const D=__DATA__, $=id=>document.getElementById(id), feedback=new Map()
+let selected=13
+function resetLab(){$('cut').value=D.cut*100;$('budget').value=5;$('guard').checked=false;selected=13;render()}
+function render(){
+const c=$('cut').value/100,n=+$('budget').value,g=$('guard').checked,R=D.rows
+$('cv').textContent=c.toFixed(2);$('bv').textContent=n
+const flagged=r=>r.p>=c, priority=r=>g&&r.num
+const queue=R.filter(r=>priority(r)||flagged(r)).sort((a,b)=>priority(b)-priority(a)||b.p-a.p)
+const picked=queue.slice(0,n), tp=R.filter(r=>flagged(r)&&r.y).length,fp=R.filter(r=>flagged(r)&&!r.y).length,total=R.filter(r=>r.y).length
+$('summary').innerHTML=[['关键词 F1',D.baseline.f1],['当前模型 F1',(2*tp/(tp+fp+total)).toFixed(3)],['模型误报',fp],['模型漏报',total-tp],['送审覆盖问题',picked.filter(r=>r.y).length+' / '+total]].map(([k,v])=>'<div><small>'+k+'</small><br><b>'+v+'</b></div>').join('')
+$('ops').textContent='候选 '+queue.length+' 条 · 本轮送审 '+picked.length+' 条 · 排队 '+(queue.length-picked.length)+' 条 · '+(c===D.cut?'验证集选定阈值':'手动模拟阈值，不能用于报告独立成绩')
+const route=r=>picked.includes(r)?'送审':queue.includes(r)?'排队':'未命中'
+$('cases').innerHTML=R.map((r,i)=>'<tr data-i="'+i+'" class="'+(i===selected?'active':'')+'"><td></td><td>'+r.p.toFixed(2)+'</td><td>'+(r.y?'<em>不支持</em>':'支持')+'</td><td>'+route(r)+'</td></tr>').join('')
+Array.from($('cases').rows).forEach((tr,i)=>{tr.cells[0].textContent=R[i].t;tr.onclick=()=>{selected=i;render()}})
+const r=R[selected]
+$('key').textContent=r.id+' · '+route(r);$('title').textContent=r.t;$('body').textContent='正文　'+r.b;$('rules').textContent=r.rules.join(' / ')
+$('reason').textContent='强词基线'+(r.v0?'命中':'未命中')+'，模型分 '+r.p.toFixed(3)+'，'+(flagged(r)?'达到':'低于')+'阈值。'+(r.num?'数量不一致。'+(g?'优先入队。':'当前未启用数量复核。'):'')+' 检索结果供复核使用，未输入分类器。'
+$('prompt').textContent=D.prompts[$('version').selectedIndex]+'\n'+JSON.stringify({标题:r.t,正文:r.b,参考规则:r.rules})
+$('review').value=feedback.get(r.id)?.decision||'未复核';$('answer').value='';$('valid').textContent=''
+$('count').textContent='已记录 '+feedback.size+' 条模拟复核 · 已展示标签，不属于盲审。刷新前请导出。'
+}
+function validate(){
+let ok=false
+try{const a=JSON.parse($('answer').value),r=D.rows[selected],str=x=>typeof x==='string'&&x.trim().length>0
+ok=['支持','不支持','待核'].includes(a.verdict)&&str(a.reason)&&str(a.title_quote)&&str(a.body_quote)&&r.t.includes(a.title_quote)&&r.b.includes(a.body_quote)}catch{}
+$('valid').textContent=ok?'引用匹配，语义仍需复核':'格式或引用错误，转人工'
+}
+$('review').onchange=()=>{const r=D.rows[selected],decision=$('review').value
+if(decision==='未复核')feedback.delete(r.id);else feedback.set(r.id,{id:r.id,title:r.t,body:r.b,decision,threshold:+$('cut').value/100,guard:$('guard').checked,budget:+$('budget').value,version:$('version').value});render()}
+function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify([...feedback.values()],null,2)],{type:'application/json'}));a.download='review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+for(const id of ['cut','budget','guard','version'])$(id).oninput=render
+resetLab()
+</script></html>

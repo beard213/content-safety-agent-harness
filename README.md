@@ -1,4 +1,58 @@
-# Content Safety AgentEval Harness
+# 内容质量审核 Agent · Quality Lab
+
+标题写着“博物馆全年免费”，正文却限定“仅周三免费”。当审核员只能处理五条内容时，哪些应该先送审？这个项目把内容质量策略、文本分类、规则检索、证据校验和人工反馈串成一个可复现实验。
+
+**[下载源码 ZIP](https://github.com/beard213/content-safety-agent-harness/archive/refs/heads/main.zip)** · [操作与实验设计](docs/quality-lab.md) · [原内容安全工作流](#content-safety-agenteval-harness)
+
+解压后双击 **QualityLab.html**，无需联网或 API 密钥。先对比同一标题下的两条博物馆样本，再打开数量冲突复核，把名额从 5 调到 3，观察哪些内容排队。页面底部展示跨表达压力测试。
+
+![标题质量审核实验室，含阈值、复核预算和逐条决策](docs/quality-lab.png)
+
+## 如何工作
+
+```text
+标题和正文 → 规则检索 + 分类器 → 人工名额分配
+                          ↘ 可选模型建议 → 引用校验 → 最多重试一次
+人工复核 → 导出反馈 → 错误分组 → 候选规则 → 回归测试
+```
+
+分数只用于排序。任何模型都没有直接处罚内容的权限。网页用于模拟名额和回放，命令行用于训练、模型推理和批量评测。
+
+## 60 秒复现
+
+Python 3.11，基础演示仅依赖标准库。下列命令在仓库根目录执行。
+
+```bash
+python quality.py
+python review.py "增开十趟列车" "车站公告增开两趟列车"
+python audit.py data/challenge.csv
+python -m unittest discover -s tests
+```
+
+## 为什么需要第二批样本
+
+[原实验](reports/quality.json) 共 48 条合成数据，按主题拆成训练 24、验证 9、测试 15。验证集以漏报成本为误报 3 倍选阈值，最终为 0.50。下表仅统计 15 条测试样本。
+
+| 方法 | 命中问题 | 误报 | 漏报 | F1 |
+|---|---:|---:|---:|---:|
+| 强词基线 | 4/5 | 4 | 1 | 0.615 |
+| 逻辑回归 | 4/5 | 0 | 1 | 0.889 |
+
+[另一批 18 条压力样本](reports/challenge.json) 暴露了模板依赖。原模型漏掉全部 8 条问题内容。简单的数字集合比较找回 2 条，但把“十元”和“10元”等正常表达也送审，产生 6 条误报。
+
+针对错例增加中文数字归一化、同单位数量包含关系和范围、状态冲突规则后，18 条回归样本全部符合预期。这批样本已用于改规则，成绩不能外推。新策略需显式加 `--candidate` 才会用于单条审核。真实业务效果仍需独立盲测。
+
+## 模型实验
+
+详见 [实验复现与运营流程](docs/quality-lab.md)。模型权重、个人数据和运行密钥不随仓库发布。
+
+## 内容安全工作流的评测修正
+
+原有工作流继续支持采集接入、检索、证据修复、轨迹回放和基准测试。现已从检索、生成和修复输入中剔除人工标签、风险类别和标准证据。下方重新运行的 30 条安全报告评测与上面的标题分类任务分别计分。
+
+---
+
+## Content Safety AgentEval Harness
 
 A RAG-Evaluator-Repair agent evaluation harness for multimodal content safety moderation.
 
@@ -102,12 +156,12 @@ The public demo benchmark uses 30 desensitized content-safety cases.
 | Strategy | Avg Score | Pass Rate | Evidence Coverage | Label Consistency | Avg Tool Calls |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | no_rag | 0.5845 | 0% | 95.0% | 26.67% | 3.00 |
-| strict_rag | 0.9905 | 100% | 100% | 93.33% | 5.00 |
-| rag_repair | 1.0000 | 100% | 100% | 100% | 6.00 |
+| strict_rag | 0.9262 | 73.33% | 85% | 83.33% | 5.00 |
+| rag_repair | 0.9476 | 86.67% | 100% | 83.33% | 6.00 |
 
 The controlled demo result demonstrates the harness and repair loop. It is not claimed as production moderation accuracy.
 
-In an internal offline experiment, 180 real collector-synced weak-labeled records were used for blind strategy comparison. The public repository does not include raw internal URLs or media object paths; it keeps only the reproducible harness and desensitized demo data.
+Gold annotations are used only for scoring. Changing them does not change the generated report (see tests/test_agent_workflow.py).
 
 ## Why This Is An AgentEval Harness
 

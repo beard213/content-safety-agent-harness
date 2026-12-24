@@ -2,12 +2,22 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.agent import AgentConfig, run_agent
+from src.agent import AgentConfig, run_agent, run_agent_on_case
 from src.platform_adapter import MockPlatformAdapter
 from src.trace_store import TraceStore
 
 
 class AgentWorkflowTest(unittest.TestCase):
+    def test_prediction_is_independent_of_gold_annotations(self):
+        adapter = MockPlatformAdapter(data_dir="data")
+        case = adapter.get_case("case_004")
+        changed = dict(case, risk_type="bogus", human_label="bogus", gold_evidence=["invented"])
+        for strategy in ("no_rag", "strict_rag", "rag_repair"):
+            cfg = AgentConfig(strategy=strategy)
+            first = run_agent_on_case(case, adapter, config=cfg)
+            second = run_agent_on_case(changed, adapter, config=cfg)
+            self.assertEqual(first["report"], second["report"])
+
     def test_agent_generates_report_and_trace(self):
         adapter = MockPlatformAdapter(data_dir="data")
         with tempfile.TemporaryDirectory() as temp_dir:

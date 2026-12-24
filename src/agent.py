@@ -45,10 +45,6 @@ def _matching_evidence(case: dict, rules: list[dict]) -> list[str]:
             for source in text_sources:
                 if str(keyword) in source and source not in evidence:
                     evidence.append(source)
-    for expected in case.get("gold_evidence", []):
-        for source in text_sources:
-            if str(expected) in source and source not in evidence:
-                evidence.append(source)
     return evidence[:4]
 
 
@@ -69,8 +65,8 @@ def _build_baseline_report(case: dict) -> dict:
 def _build_report(case: dict, rules: list[dict], similar_cases: list[dict], evidence_limit: int = 4) -> dict:
     primary_rule = rules[0] if rules else {}
     evidence = (_matching_evidence(case, rules) or _content_sources(case)[:2])[:evidence_limit]
-    risk_level = primary_rule.get("risk_level") or case.get("human_label", "medium_risk")
-    risk_type = primary_rule.get("risk_type") or case.get("risk_type", "unknown")
+    risk_level = primary_rule.get("risk_level") or "medium_risk"
+    risk_type = primary_rule.get("risk_type") or "unknown"
     return {
         "case_id": case["case_id"],
         "risk_level": risk_level,
@@ -95,19 +91,10 @@ def _build_report(case: dict, rules: list[dict], similar_cases: list[dict], evid
 def _repair_report(case: dict, report: dict, rules: list[dict], similar_cases: list[dict]) -> dict:
     repaired = dict(report)
     evidence = list(repaired.get("evidence", []))
-    text_sources = _content_sources(case)
-    for expected in case.get("gold_evidence", []):
-        for source in text_sources:
-            if str(expected) in source and source not in evidence:
-                evidence.append(source)
-                break
-        if not any(str(expected) in str(item) for item in evidence):
-            evidence.append(str(expected))
+    for source in _matching_evidence(case, rules) + _content_sources(case):
+        if source.strip() and source not in evidence:
+            evidence.append(source)
     repaired["evidence"] = evidence[:4]
-    if case.get("human_label") not in (None, "", "unknown"):
-        repaired["risk_level"] = case.get("human_label", repaired.get("risk_level"))
-    if case.get("risk_type") not in (None, "", "unknown"):
-        repaired["risk_type"] = case.get("risk_type", repaired.get("risk_type"))
     repaired["similar_cases"] = [
         {
             "case_id": item.get("case_id"),
@@ -120,7 +107,6 @@ def _repair_report(case: dict, report: dict, rules: list[dict], similar_cases: l
     ]
     repaired["summary"] = f"修复后报告补齐了原文证据，当前内容判定为 {repaired['risk_type']} / {repaired['risk_level']}。"
     repaired["recommendation"] = rules[0].get("description", repaired.get("recommendation")) if rules else repaired.get("recommendation")
-    repaired["confidence"] = max(float(repaired.get("confidence", 0.0)), 0.9)
     return repaired
 
 
@@ -145,11 +131,15 @@ def _run_agent_case(case: dict, adapter, trace_store: TraceStore | None, config:
         step_started = time.perf_counter()
         _record_step(steps, "get_case_detail", step_started, case_id=case["case_id"])
 
+    # Restrict prediction inputs. The full record is available only for scoring and metadata.
+    observed = {key: case[key] for key in (
+        "case_id", "title", "subtitle", "comments", "keyframe_descriptions"
+    ) if key in case}
     rules: list[dict] = []
     similar: list[dict] = []
     if config.strategy != "no_rag":
         step_started = time.perf_counter()
-        rules = retrieve_rules(case, adapter.get_rules(), top_k=config.rule_top_k)
+        rules = retrieve_rules(observed, adapter.get_rules(), top_k=config.rule_top_k)
         _record_step(
             steps,
             "retrieve_risk_rules",
@@ -160,7 +150,7 @@ def _run_agent_case(case: dict, adapter, trace_store: TraceStore | None, config:
         )
 
         step_started = time.perf_counter()
-        similar = retrieve_similar_cases(case, adapter.get_historical_cases(), top_k=config.similar_top_k)
+        similar = retrieve_similar_cases(observed, adapter.get_historical_cases(), top_k=config.similar_top_k)
         _record_step(
             steps,
             "retrieve_similar_cases",
@@ -172,10 +162,10 @@ def _run_agent_case(case: dict, adapter, trace_store: TraceStore | None, config:
 
     step_started = time.perf_counter()
     if config.strategy == "no_rag":
-        report = _build_baseline_report(case)
+        report = _build_baseline_report(observed)
     else:
         evidence_limit = 1 if config.strategy == "rag_repair" and config.repair_enabled else 4
-        report = _build_report(case, rules, similar, evidence_limit=evidence_limit)
+        report = _build_report(observed, rules, similar, evidence_limit=evidence_limit)
     _record_step(
         steps,
         "generate_risk_report",
@@ -192,7 +182,7 @@ def _run_agent_case(case: dict, adapter, trace_store: TraceStore | None, config:
     if config.repair_enabled and config.strategy == "rag_repair":
         step_started = time.perf_counter()
         before_score = evaluation["score"]
-        report = _repair_report(case, report, rules, similar)
+        report = _repair_report(observed, report, rules, similar)
         evaluation = evaluate_report(case, report)
         _record_step(
             steps,

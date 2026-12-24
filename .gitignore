@@ -23,3 +23,10 @@ outputs/*.md
 # private or derived datasets
 data/real_collected/
 data/real_labeled/
+review.json
+private/
+models/
+*.safetensors
+*.pt
+*.bin
+*.whl
